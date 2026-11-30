@@ -23,4 +23,10 @@ class LaravelApiProblemServiceProvider extends PackageServiceProvider
             ->hasCommand(LaravelApiProblemCommand::class)
             ->hasCommand(LaravelApiProblemExceptionCommand::class);
     }
+
+    public function packageRegistered(): void
+    {
+        $this->app->singleton(LaravelApiProblemManager::class, fn (): LaravelApiProblemManager => new LaravelApiProblemManager());
+        $this->app->alias(LaravelApiProblemManager::class, 'laravel-api-problem');
+    }
 }

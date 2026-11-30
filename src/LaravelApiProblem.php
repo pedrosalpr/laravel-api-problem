@@ -11,7 +11,6 @@ use Illuminate\Http\Response;
 use Illuminate\Validation\ValidationException;
 use Pedrosalpr\LaravelApiProblem\Exceptions\LaravelApiProblemException;
 use Pedrosalpr\LaravelApiProblem\Http\LaravelHttpApiProblem;
-use Symfony\Component\HttpKernel\Exception\HttpException;
 use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 
 class LaravelApiProblem
@@ -30,12 +29,10 @@ class LaravelApiProblem
 
             return;
         }
-        match (get_class($exception)) {
-            ValidationException::class => $this->validation(),
-            \UnhandledMatchError::class,\Exception::class => $this->default(),
-            HttpException::class => $this->default(419),
-            AuthorizationException::class => $this->default(403),
-            default => $this->default()
+        match (true) {
+            $exception instanceof ValidationException => $this->validation(),
+            $exception instanceof AuthorizationException => $this->default(Response::HTTP_FORBIDDEN),
+            default => $this->default(),
         };
     }
 
@@ -139,13 +136,13 @@ class LaravelApiProblem
     protected function getContextExceptionAsExtensions(): array
     {
         $extensions = [];
-        if (! method_exists($this->exception, 'context')) {
+        if (!method_exists($this->exception, 'context')) {
             return $extensions;
         }
         $context = $this->exception->context();
         if (is_array($context)) {
             $extensions = $context;
-        } elseif (! empty($context)) {
+        } elseif (!empty($context)) {
             $extensions = [$context];
         }
 
@@ -166,9 +163,11 @@ class LaravelApiProblem
                 : Response::HTTP_INTERNAL_SERVER_ERROR;
         }
 
-        return ($this->isStatusCodeInternalOrServerError($this->exception->getCode()))
-        ? $this->exception->getCode()
-        : Response::HTTP_INTERNAL_SERVER_ERROR;
+        $exceptionCode = $this->exception->getCode();
+
+        return is_int($exceptionCode) && $this->isStatusCodeInternalOrServerError($exceptionCode)
+            ? $exceptionCode
+            : Response::HTTP_INTERNAL_SERVER_ERROR;
     }
 
     /**
