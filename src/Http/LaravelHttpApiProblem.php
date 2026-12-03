@@ -72,7 +72,7 @@ class LaravelHttpApiProblem implements LaravelApiProblemInterface
         if ($this->statusCode < 400 || $this->statusCode > 599) {
             $this->statusCode = 400;
         }
-        if (!filter_var($this->type, FILTER_VALIDATE_URL)) {
+        if (! filter_var($this->type, FILTER_VALIDATE_URL)) {
             $this->type = self::TYPE_ABOUT_BLANK;
         }
         if (empty($this->title)) {

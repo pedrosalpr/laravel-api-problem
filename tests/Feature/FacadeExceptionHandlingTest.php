@@ -14,7 +14,8 @@ use function Pest\Laravel\getJson;
 use function Pest\Laravel\postJson;
 
 beforeEach(function () {
-    $handler = new class($this->app) extends Handler {
+    $handler = new class($this->app) extends Handler
+    {
         public function render($request, Throwable $e)
         {
             return LaravelApiProblem::render($e, $request);

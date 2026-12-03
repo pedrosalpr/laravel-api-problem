@@ -136,13 +136,13 @@ class LaravelApiProblem
     protected function getContextExceptionAsExtensions(): array
     {
         $extensions = [];
-        if (!method_exists($this->exception, 'context')) {
+        if (! method_exists($this->exception, 'context')) {
             return $extensions;
         }
         $context = $this->exception->context();
         if (is_array($context)) {
             $extensions = $context;
-        } elseif (!empty($context)) {
+        } elseif (! empty($context)) {
             $extensions = [$context];
         }
 

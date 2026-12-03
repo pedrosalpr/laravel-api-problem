@@ -110,21 +110,24 @@ test('handles subclasses of AuthorizationException and ValidationException', fun
 test('extracts associative, scalar, and empty context() from exceptions', function () {
     $request = Request::create('/api/context', 'GET');
 
-    $arrayContextException = new class('Context array error', 422) extends Exception {
+    $arrayContextException = new class('Context array error', 422) extends Exception
+    {
         public function context(): array
         {
             return ['request_id' => 'req-123', 'tenant' => 'acme'];
         }
     };
 
-    $scalarContextException = new class('Context scalar error', 400) extends Exception {
+    $scalarContextException = new class('Context scalar error', 400) extends Exception
+    {
         public function context(): string
         {
             return 'extra-info';
         }
     };
 
-    $emptyContextException = new class('Context empty error', 400) extends Exception {
+    $emptyContextException = new class('Context empty error', 400) extends Exception
+    {
         public function context(): array
         {
             return [];

@@ -26,7 +26,7 @@ class LaravelApiProblemServiceProvider extends PackageServiceProvider
 
     public function packageRegistered(): void
     {
-        $this->app->singleton(LaravelApiProblemManager::class, fn (): LaravelApiProblemManager => new LaravelApiProblemManager());
+        $this->app->singleton(LaravelApiProblemManager::class, fn (): LaravelApiProblemManager => new LaravelApiProblemManager);
         $this->app->alias(LaravelApiProblemManager::class, 'laravel-api-problem');
     }
 }

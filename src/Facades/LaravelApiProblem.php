@@ -13,10 +13,10 @@ use Pedrosalpr\LaravelApiProblem\LaravelApiProblemManager;
 
 /**
  * @method static LaravelApiProblemInstance make(\Throwable $exception, ?Request $request = null)
- * @method static JsonResponse              render(\Throwable $exception, ?Request $request = null)
- * @method static array                     toDebuggableArray(\Throwable $exception, ?Request $request = null)
- * @method static LaravelHttpApiProblem     problem(int $statusCode, string $detail, ?string $instance = null, array $extensions = [], ?string $title = null, string $type = LaravelHttpApiProblem::TYPE_ABOUT_BLANK)
- * @method static never                     throw(int $statusCode, string $detail, ?string $instance = null, array $extensions = [], ?string $title = null, string $type = LaravelHttpApiProblem::TYPE_ABOUT_BLANK, int $code = 0, ?\Throwable $previous = null)
+ * @method static JsonResponse render(\Throwable $exception, ?Request $request = null)
+ * @method static array toDebuggableArray(\Throwable $exception, ?Request $request = null)
+ * @method static LaravelHttpApiProblem problem(int $statusCode, string $detail, ?string $instance = null, array $extensions = [], ?string $title = null, string $type = LaravelHttpApiProblem::TYPE_ABOUT_BLANK)
+ * @method static never throw(int $statusCode, string $detail, ?string $instance = null, array $extensions = [], ?string $title = null, string $type = LaravelHttpApiProblem::TYPE_ABOUT_BLANK, int $code = 0, ?\Throwable $previous = null)
  *
  * @see LaravelApiProblemManager
  */
