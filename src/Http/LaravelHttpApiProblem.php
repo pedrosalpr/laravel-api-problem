@@ -13,7 +13,7 @@ class LaravelHttpApiProblem implements LaravelApiProblemInterface
 
     private const HEADER_PROBLEM_JSON = 'application/problem+json';
 
-    private static $statusTitles = [
+    private static array $statusTitles = [
         // CLIENT ERROR
         400 => 'Bad Request',
         401 => 'Unauthorized',
@@ -72,9 +72,11 @@ class LaravelHttpApiProblem implements LaravelApiProblemInterface
         if ($this->statusCode < 400 || $this->statusCode > 599) {
             $this->statusCode = 400;
         }
-        if (! filter_var($this->type, FILTER_VALIDATE_URL) || empty($this->title)) {
-            $this->title = $this->getTitleForStatusCode($this->statusCode);
+        if (! filter_var($this->type, FILTER_VALIDATE_URL)) {
             $this->type = self::TYPE_ABOUT_BLANK;
+        }
+        if (empty($this->title)) {
+            $this->title = $this->getTitleForStatusCode($this->statusCode);
         }
         $this->timestamp = Carbon::now();
     }

@@ -77,3 +77,27 @@ test('it includes extensions in the problem detail', function () {
     expect($array)->toHaveKeys(['trace_id', 'app_code']);
     expect($array['trace_id'])->toBe('1a2b3c4d5e');
 });
+
+test('it preserves custom title when type is about:blank', function () {
+    $problem = new LaravelHttpApiProblem(
+        statusCode: 400,
+        detail: 'Invalid business rule.',
+        instance: 'https://example.com/api/orders',
+        title: 'Business Rule Violation'
+    );
+
+    expect($problem->getTitle())->toBe('Business Rule Violation');
+    expect($problem->getType())->toBe('about:blank');
+});
+
+test('it preserves valid type url when title is omitted', function () {
+    $problem = new LaravelHttpApiProblem(
+        statusCode: 403,
+        detail: 'Your current balance is 30, but that costs 50.',
+        instance: 'https://example.com/account/12345/msgs/abc',
+        type: 'https://example.com/probs/out-of-credit'
+    );
+
+    expect($problem->getTitle())->toBe('Forbidden');
+    expect($problem->getType())->toBe('https://example.com/probs/out-of-credit');
+});
